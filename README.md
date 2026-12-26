@@ -1,12 +1,12 @@
 # ECG based early mortality risk analysis
 
-This repository provides a research workflow for ECG-based mortality risk analysis. The original release contains main-cohort processing, multimodal model training, AUROC evaluation and ten pretrained ensemble checkpoints.
+This repository provides a research workflow for ECG-based mortality risk analysis. The public repository contains main-cohort processing, multimodal model training and AUROC evaluation code. The pretrained ensemble checkpoints are not distributed in the public repository. Their public distribution was withdrawn to respect the applicable data-use and model-sharing requirements.
 
 The September 2026 supplement adds source snapshots and aggregate results for calibration, threshold and alert analyses, mortality comparators, clinical phenotypes, subsequent care, focused exploratory analyses and integrated gradients. Start with [Reproducibility and source scope](REPRODUCIBILITY.md), [aggregate results](aggregate_results/README.md), and [data access](DATA_ACCESS.md).
 
 The added scripts retain historical research dependencies and require restricted inputs and private provenance/QC records. They are inspectable scientific source snapshots, not a standalone or newly validated full-study pipeline. Some statistical scripts use prepared external-cohort predictions; external-cohort data processing and waveform-to-score reconstruction remain outside this public release.
 
-`SOURCE_MANIFEST.json` records source hashes and transformations. `requirements-supplement.txt` lists extra direct Python dependencies. The original scripts and ten checkpoints remain unchanged. See [license and attribution status](THIRD_PARTY_NOTICES.md) before reuse.
+`SOURCE_MANIFEST.json` records source hashes and transformations. `requirements-supplement.txt` lists extra direct Python dependencies. The original scripts remain unchanged. The trained weights are retained separately in the authorized research environment. See [data access](DATA_ACCESS.md) for the distinction between public source code and controlled model access. See [license and attribution status](THIRD_PARTY_NOTICES.md) before reuse.
 
 The manuscript's additional analyses identify MIMIC-IV v3.0, MIMIC-IV-ED v2.2 and MIMIC-IV-ECG v1.0. The MIMIC-IV v2.2 reference retained below is part of the historical release; it is not the version specification for the current supplemental analyses.
 
@@ -17,7 +17,6 @@ The manuscript's additional analyses identify MIMIC-IV v3.0, MIMIC-IV-ED v2.2 an
 - External-cohort data preparation and waveform-to-score reconstruction are excluded from the original public workflow.
 
 ## Included Files
-- `model/` (pretrained model folder)
 - `src/train_multimodal_main_cohort_model.py`
 - `src/prepare_auroc_evaluation_inputs.py`
 - `notebooks/note/build_main_cohort_dataset.ipynb`
