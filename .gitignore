@@ -30,5 +30,12 @@ sample_metadata.csv
 *.csv.gz
 *.ckpt
 
-# The ten already tracked public checkpoints remain tracked.
+# Trained model weights must not be added to the public repository.
+/model/ensemble10/
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.h5
+*.hdf5
 # Add future files through the explicit reviewed manifest.

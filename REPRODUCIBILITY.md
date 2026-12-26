@@ -1,6 +1,6 @@
 # Reproducibility and source scope
 
-This supplement exposes the scientific implementations and selected aggregate results used in the September 2026 manuscript revision. The original main-cohort workflow remains in `src/`, `notebooks/`, and `model/`. The additions are source snapshots for inspection, not a validated standalone execution package.
+This supplement exposes the scientific implementations and selected aggregate results used in the September 2026 manuscript revision. The original main-cohort source workflow remains in `src/` and `notebooks/`; the trained model checkpoints are not included in the public repository. The additions are source snapshots for inspection, not a validated standalone execution package.
 
 ## Analysis map
 
@@ -23,7 +23,7 @@ Scientific calculations, thresholds, model settings and seeds in the selected so
 
 ## Inputs needed for execution
 
-Re-execution belongs in a separately configured, authorized research workspace. The source snapshots retain their original relative hierarchy. Typical inputs are the processed main-cohort table, fixed patient splits, saved Fusion-DL and ECG-only predictions, ECG arrays and clinical inputs, authorized MIMIC clinical tables, and the retained model checkpoints. Some statistical scripts also require the prepared external-cohort prediction table. This package does not provide external-cohort waveform processing or certify its upstream score provenance.
+Re-execution belongs in a separately configured, authorized research workspace. The source snapshots retain their original relative hierarchy. Typical inputs are the processed main-cohort table, fixed patient splits, saved Fusion-DL and ECG-only predictions, ECG arrays and clinical inputs, authorized MIMIC clinical tables, and the original model checkpoints where the analysis requires them. These weights must be supplied separately in an authorized workspace; the public repository does not provide them. Some statistical scripts also require the prepared external-cohort prediction table. This package does not provide external-cohort waveform processing or certify its upstream score provenance.
 
 The phenotype/support and focused analyses additionally depend on derived encounter tables, locally generated source-export manifests, parent result locks and plan-freeze records. The IG pipeline additionally depends on the original sample metadata, input arrays, numerical prediction gates, overlap-reuse metadata, and blinded per-record QRS review decisions. These items may contain individual records or mappings and are not included. Even anonymized display columns for individual encounters in Figure S8A are excluded.
 
